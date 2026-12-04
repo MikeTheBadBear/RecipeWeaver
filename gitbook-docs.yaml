@@ -1,0 +1,24 @@
+$schema: https://api.gitbook.com/gitbook-docs.yaml
+site:
+  title: TM Game Studio Docs
+  structure:
+    - type: section
+      key: section-1
+      title: TM Game Studio Docs
+      path: tm-game-studio-docs
+      description: ""
+      default: true
+      children:
+        - type: space
+          key: space-1
+          title: Documentation
+          path: documentation
+          default: true
+          content:
+            directory: ./RecipeWeaver
+        - type: space
+          key: space-2
+          title: RecipeWeaver Docs
+          path: product-docs
+          content:
+            directory: ./tm-game-studio-docs/product-docs

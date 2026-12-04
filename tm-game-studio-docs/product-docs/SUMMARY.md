@@ -1,27 +1,31 @@
 # Table of contents
 
-* [Welcome](README.md)
+* [The Mining Quest](README.md)
 
-## Getting Started
+## Getting started
 
-* [Getting started](getting-started/getting-started.md)
-* [Quickstart](getting-started/quickstart.md)
-* [Your first project](getting-started/your-first-project.md)
+* [Installation and first startup](getting-started/installation.md)
+* [Player quick start](getting-started/quick-start.md)
+* [Quest book and progression](getting-started/quest-book.md)
 
-## Core concepts
+## Gameplay
 
-* [Core concepts](core-concepts/core-concepts.md)
-* [Workspaces and projects](core-concepts/workspaces-and-projects.md)
-* [Permissions](core-concepts/permissions.md)
+* [Work rules and whole trees](gameplay/work-rules.md)
+* [Player commands](gameplay/player-commands.md)
+* [Rewards and economy](gameplay/rewards.md)
 
-## Guides
+## Administration
 
-* [Guides](guides/guides.md)
-* [Custom domains](guides/custom-domains.md)
-* [Automations](guides/automations.md)
+* [Administrator commands](administration/admin-commands.md)
+* [Payment recovery](administration/payment-recovery.md)
+* [Backups and upgrades](administration/backups-upgrades.md)
+* [Editing quests with YAML and JSON](administration/custom-quests.md)
+* [Language customization](administration/language.md)
 
 ## Reference
 
-* [Reference](reference/reference.md)
-* [Configuration](reference/configuration.md)
-* [Glossary](reference/glossary.md)
+* [Permissions](reference/permissions.md)
+* [Configuration reference](reference/configuration.md)
+* [Supported materials](reference/materials.md)
+* [Performance and troubleshooting](reference/troubleshooting.md)
+* [Frequently asked questions](reference/faq.md)

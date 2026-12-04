@@ -1,30 +1,34 @@
 ---
-description: >-
-  Everything you need to build, deploy, and manage your projects on the
-  platform.
+description: The Mining Quest 2.13 user and administrator guide by TM Game Studio.
 icon: hand-wave
 ---
 
-# Welcome
+# The Mining Quest
 
-Welcome to the platform. These docs cover everything from your first project to advanced workflows — pick a starting point below or ask the Assistant to jump straight to what you need.
+**User and administrator guide for version 2.13 — TM Game Studio**
 
-<button type="button" class="button primary" data-action="ask" data-icon="gitbook-assistant">Ask a question…</button>
+The Mining Quest turns mining, digging, and tree cutting into a persistent personal campaign. Players open a quest book, accept the next job, complete its work, bring any requested delivery, and turn it in for a reward. No NPC, premade location, or command setup is needed to begin.
 
-<button type="button" class="button secondary" data-action="ask" data-query="How do I deploy my first project" data-icon="rocket-launch">Deploy your first project</button><button type="button" class="button secondary" data-action="ask" data-query="How do I set up a custom domain" data-icon="globe">Set up a custom domain</button><button type="button" class="button secondary" data-action="ask" data-query="How do I invite my team" data-icon="user-group">Invite your team</button>
+The campaign has **75 levels with 30 sequential quest slots per level**: 10 mining, 10 shovel, and 10 tree jobs. A full playthrough completes 2,250 slots. The shipped catalog contains **15,000 authored variants**, with 200 possible variants per level; those are alternatives used to create personal assignments, not 15,000 jobs each player must finish.
 
-***
+Only one quest can be active at a time. Progress, assignments, reserved variants, and saved reward quotes persist in SQLite. Money rewards and level bonuses need Vault and an economy provider. Item and console-command rewards are also supported.
 
-{% hint style="success" icon="sparkles" %}
-**New: scheduled deploys and team-level audit logs.** Schedule deploys for any future date and review every action taken in your workspace.
+## Find your starting point
 
-<a href="https://app.gitbook.com/s/euz6U9T9Ui1Un0dUKuuZ/" class="button secondary">See what's new</a>
-{% endhint %}
+| You want to…                              | Read                                                                                                         |
+| ----------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| Install the plugin                        | [Installation](getting-started/installation.md)                                                              |
+| Complete your first job                   | [Player quick start](getting-started/quick-start.md)                                                         |
+| Understand the book and locked jobs       | [Quest book and progression](getting-started/quest-book.md)                                                  |
+| Find out why blocks or trees do not count | [Work rules](gameplay/work-rules.md)                                                                         |
+| Look up a command                         | [Player commands](gameplay/player-commands.md) or [Administrator commands](administration/admin-commands.md) |
+| Change settings or prices                 | [Configuration](reference/configuration.md)                                                                  |
+| Write custom jobs                         | [Editing quests](administration/custom-quests.md)                                                            |
+| Configure rewards                         | [Rewards and economy](gameplay/rewards.md)                                                                   |
+| Resolve a locked reward                   | [Payment recovery](administration/payment-recovery.md)                                                       |
+| Protect progress during maintenance       | [Backups and upgrades](administration/backups-upgrades.md)                                                   |
+| Diagnose a problem                        | [Troubleshooting](reference/troubleshooting.md) or [FAQ](reference/faq.md)                                   |
 
-## Where to start
+The main command is `/mq`; `/miningquest` is its alias. Server files live in `plugins/TheMiningQuest/`.
 
-<table data-card-size="large" data-view="cards"><thead><tr><th></th><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th></tr></thead><tbody><tr><td><h4><i class="fa-rocket-launch" style="color:$primary;">:rocket-launch:</i></h4></td><td><h4>Getting started</h4></td><td>Set up your account and ship your first project in minutes.</td><td><a href="getting-started/getting-started.md">getting-started.md</a></td></tr><tr><td><h4><i class="fa-book" style="color:$primary;">:book:</i></h4></td><td><h4>Core concepts</h4></td><td>Understand workspaces, projects, and how permissions work.</td><td><a href="core-concepts/core-concepts.md">core-concepts.md</a></td></tr><tr><td><h4><i class="fa-graduation-cap" style="color:$primary;">:graduation-cap:</i></h4></td><td><h4>Guides</h4></td><td>Walkthroughs for common tasks like custom domains and automations.</td><td><a href="guides/guides.md">guides.md</a></td></tr><tr><td><h4><i class="fa-book-open" style="color:$primary;">:book-open:</i></h4></td><td><h4>Reference</h4></td><td>Detailed configuration options, limits, and terminology.</td><td><a href="reference/reference.md">reference.md</a></td></tr></tbody></table>
-
-## Popular tasks
-
-<table data-view="cards"><thead><tr><th></th><th data-type="content-ref"></th><th data-type="content-ref"></th><th data-type="content-ref"></th></tr></thead><tbody><tr><td><h4>For builders</h4></td><td><a href="getting-started/quickstart.md">quickstart.md</a></td><td><a href="getting-started/your-first-project.md">your-first-project.md</a></td><td><a href="guides/custom-domains.md">custom-domains.md</a></td></tr><tr><td><h4>For admins</h4></td><td><a href="core-concepts/permissions.md">permissions.md</a></td><td><a href="reference/configuration.md">configuration.md</a></td><td><a href="core-concepts/workspaces-and-projects.md">workspaces-and-projects.md</a></td></tr><tr><td><h4>For developers</h4></td><td><a href="guides/automations.md">automations.md</a></td><td><a href="reference/glossary.md">glossary.md</a></td><td><a href="reference/configuration.md">configuration.md</a></td></tr></tbody></table>
+Administrators should read [payment recovery](administration/payment-recovery.md) and [backups](administration/backups-upgrades.md) before correcting saved state. This guide documents 2.13 behavior; it does not promise compatibility with every server fork, client modification, economy provider, or world-edit integration.

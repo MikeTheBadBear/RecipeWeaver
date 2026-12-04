@@ -4,7 +4,7 @@ site:
   structure:
     - type: section
       key: section-1
-      title: TM Game Studio Docs
+      title: TM Game Studio Plugins
       path: "0"
       description: ""
       default: true

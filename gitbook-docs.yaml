@@ -5,7 +5,7 @@ site:
     - type: section
       key: section-1
       title: TM Game Studio Docs
-      path: tm-game-studio-docs
+      path: "0"
       description: ""
       default: true
       children:

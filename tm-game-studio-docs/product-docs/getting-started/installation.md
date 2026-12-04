@@ -9,7 +9,7 @@ icon: rocket-launch
 
 Use a Bukkit-compatible Java server such as Paper, Spigot, or Purpur. The plugin targets the **Spigot 1.21.10 API**. Match your Java runtime to the server version you actually run; compiling or booting the plugin on another version does not establish full gameplay compatibility.
 
-For the documented 1.21.10 setup, use Java 21. Obtain the **2.13** release JAR from the [MiningQuest repository](https://github.com/MikeTheBadBear/MiningQuest). SQLite and Gson are bundled; you do not need a separate database server.
+For the documented 1.21.10+ setup, use Java 21. Obtain the **2.13** release JAR from the [MiningQuest repository](https://github.com/MikeTheBadBear/MiningQuest). SQLite and Gson are bundled; you do not need a separate database server.
 
 For money rewards and level bonuses, install both:
 

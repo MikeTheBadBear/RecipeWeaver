@@ -11,8 +11,8 @@ site:
       children:
         - type: space
           key: space-1
-          title: test
-          path: test
+          title: Plugin List
+          path: list
           default: true
           content:
             directory: ./tm-game-studio-docs/product-docs-1

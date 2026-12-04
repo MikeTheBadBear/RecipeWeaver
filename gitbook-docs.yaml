@@ -16,9 +16,3 @@ site:
           default: true
           content:
             directory: ./RecipeWeaver
-        - type: space
-          key: space-2
-          title: RecipeWeaver Docs
-          path: product-docs
-          content:
-            directory: ./tm-game-studio-docs/product-docs

@@ -14,7 +14,6 @@ site:
           title: Product Docs
           path: product-docs
           default: true
-          draft: true
           content:
             directory: ./tm-game-studio-docs/product-docs
         - type: space

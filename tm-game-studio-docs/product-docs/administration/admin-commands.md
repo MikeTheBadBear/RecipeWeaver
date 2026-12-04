@@ -21,18 +21,18 @@ Suggestions show `UUID (username)` and match name or UUID prefixes. A selected l
 
 ## Reference
 
-| Command                                                        | Arguments, effect, and main failure cases                                                                                                                                                                                                                              |
-| -------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `/mq admin help`                                               | Show administrator usage. Also shown by `/mq admin`.                                                                                                                                                                                                                   |
-| `/mq admin uuid <player\|uuid>`                                | Resolve identity and display `UUID (username)` when known. Unknown or ambiguous names fail.                                                                                                                                                                            |
-| `/mq admin inspect <player\|uuid>`                             | Show level and completion summary, active or uncertain assignment details, and unpaid bonuses. Loading a previously unseen identity can initialize its saved campaign view; this command does not pay rewards.                                                         |
-| `/mq admin stats`                                              | Show database queue and processing counters without waiting for a database query. See [troubleshooting](../reference/troubleshooting.md).                                                                                                                              |
-| `/mq admin reload`                                             | Validate and reload catalog, overrides, prices, bonuses, language, inactivity, and tree settings. Invalid content retains the previous valid runtime snapshot. Database filename changes require a restart.                                                            |
-| `/mq admin release <variant-id>`                               | Release a stale reservation or reset its owner's safe unfinished active job. Can erase another player's unfinished work. A payout-locked active job is refused; an absent reservation may report no safe reservation found.                                            |
-| `/mq admin setlevel <player\|uuid> <1-76>`                     | Set current level. Levels 1–75 are campaign levels; 76 means finished. Resets a safe active job and creates missing assignments for the requested level. Existing saved levels/completions are not a clean reset. Invalid levels and active payment locks are refused. |
-| `/mq admin setprogress <player\|uuid> <slot> <count>`          | Set an active job's work count. Slot is 1–30; count is 0 through that job's objective count. Requires an active matching slot with reward state NONE. Does not give delivery items, turn in, or pay.                                                                   |
-| `/mq admin reconcile <player\|uuid> <slot> paid\|unpaid`       | Resolve an uncertain active quest reward in slot 1–30. `paid` records completion without paying that reward again; `unpaid` allows a later attempt. Requires an appropriate uncertain job; ordinary jobs are not reconciled.                                           |
-| `/mq admin reconcilebonus <player\|uuid> <level> paid\|unpaid` | Resolve an uncertain earned level bonus, level 1–75. `paid` records payment; `unpaid` returns it to NEW for a future payment attempt. An absent or non-uncertain bonus is refused.                                                                                     |
+| Command                                                          | Arguments, effect, and main failure cases                                                                                                                                                                                                                              |
+| ---------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `/mq admin help`                                                 | Show administrator usage. Also shown by `/mq admin`.                                                                                                                                                                                                                   |
+| `/mq admin uuid <player\|uuid>`                                  | Resolve identity and display `UUID (username)` when known. Unknown or ambiguous names fail.                                                                                                                                                                            |
+| `/mq admin inspect <player\|uuid>`                               | Show level and completion summary, active or uncertain assignment details, and unpaid bonuses. Loading a previously unseen identity can initialize its saved campaign view; this command does not pay rewards.                                                         |
+| `/mq admin stats`                                                | Show database queue and processing counters without waiting for a database query. See [troubleshooting](../reference/troubleshooting.md).                                                                                                                              |
+| `/mq admin reload`                                               | Validate and reload catalog, overrides, prices, bonuses, language, inactivity, and tree settings. Invalid content retains the previous valid runtime snapshot. Database filename changes require a restart.                                                            |
+| `/mq admin release <variant-id>`                                 | Release a stale reservation or reset its owner's safe unfinished active job. Can erase another player's unfinished work. A payout-locked active job is refused; an absent reservation may report no safe reservation found.                                            |
+| `/mq admin setlevel <player\|uuid> <1-76>`                       | Set current level. Levels 1–75 are campaign levels; 76 means finished. Resets a safe active job and creates missing assignments for the requested level. Existing saved levels/completions are not a clean reset. Invalid levels and active payment locks are refused. |
+| `/mq admin setprogress <player\|uuid> <quest-number> <count>`    | Set an active job's work count. Quest number is 1–30; count is 0 through that job's objective count. Requires the matching active quest with reward state NONE. Does not give delivery items, turn in, or pay.                                                         |
+| `/mq admin reconcile <player\|uuid> <quest-number> paid\|unpaid` | Resolve an uncertain active quest reward for quest number 1–30. `paid` records completion without paying that reward again; `unpaid` allows a later attempt. Requires an appropriate uncertain job; ordinary jobs are not reconciled.                                  |
+| `/mq admin reconcilebonus <player\|uuid> <level> paid\|unpaid`   | Resolve an uncertain earned level bonus, level 1–75. `paid` records payment; `unpaid` returns it to NEW for a future payment attempt. An absent or non-uncertain bonus is refused.                                                                                     |
 
 For a whole-tree job, `setprogress` counts completed trees. For a BREAK job, it counts matching breaks. The command refreshes the progress timestamp.
 
@@ -54,7 +54,7 @@ Apply a reviewed content edit:
 /mq admin reload
 ```
 
-Console correction examples — run only when the chosen player, level, slot, count, and reservation are correct:
+Console correction examples — run only when the chosen player, level, quest number, count, and reservation are correct:
 
 ```
 mq admin setprogress ExamplePlayer 1 5
@@ -62,7 +62,7 @@ mq admin setlevel ExamplePlayer 2
 mq admin release L01-S01-V01
 ```
 
-The progress example needs an active slot 1 with an objective count of at least 5. The release example targets a variant ID, not a player's assignment UUID.
+The progress example needs Quest 1 to be active with an objective count of at least 5. The release example targets a variant ID, not a player's assignment UUID.
 
 Payment commands are documented as decision-based procedures on [Payment recovery](payment-recovery.md). Never select `unpaid` just to unlock a player without verifying the prior side effects.
 

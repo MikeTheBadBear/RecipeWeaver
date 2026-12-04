@@ -24,7 +24,7 @@ A money quest blocked by missing economy before the attempt is different: it can
 ## Investigate before correcting
 
 1. Capture the player's UUID and run `/mq admin inspect <player|uuid>`.
-2. Record the quest slot, variant/instance details, bonus level if relevant, and displayed payment state.
+2. Record the quest number, version and saved-job details, bonus level if relevant, and displayed payment state.
 3. Review the server log around the attempt, including provider and database errors.
 4. Verify the real side effects: economy ledger and balance history for money; inventory and nearby drops for items; the receiving plugin's state for command rewards.
 5. Check delivery removal or restoration. A caught failure attempts to restore it, but a crash can interrupt recovery. Item matching uses material, so metadata-sensitive items need particular attention.
@@ -42,9 +42,9 @@ After confirming the reward was delivered, record the quest as paid:
 mq admin reconcile ExamplePlayer 1 paid
 ```
 
-Use the actual target and slot. This completes the uncertain quest **without paying that quest reward again or consuming another delivery**. It can advance the campaign and accrue a level bonus if it completes the thirtieth slot. Any resulting bonus is a separate record with its own payment state.
+Use the actual player and quest number. This completes the uncertain quest **without paying that quest reward again or consuming another delivery**. It can advance the campaign and accrue a level bonus if it completes Quest 30. Any resulting bonus is a separate record with its own payment state.
 
-The command requires the appropriate active uncertain, work-ready job. If it reports no safe change, inspect again rather than trying a different slot blindly.
+The command requires the matching active uncertain quest whose required work is complete. If it reports no safe change, inspect again rather than trying a different quest number blindly.
 
 ## Quest reward definitely did not happen
 

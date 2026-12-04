@@ -10,9 +10,9 @@ Back up your files. Edit copies and validate them before applying changes to a l
 
 ## Stable identity
 
-`L01-S01-V01` means level 1, slot 1, variant 1. Find IDs in the book or `plugins/TheMiningQuest/quests/level-NN.json`.
+`L01-S01-V01` means level 1, quest 1, version 1. Find IDs in the book or `plugins/TheMiningQuest/quests/level-NN.json`.
 
-Keep IDs, levels, slots, variants, and categories consistent. Slots 1–10 are MINING, 11–20 SHOVEL, and 21–30 TREE. Slots 1–20 have seven variants each; slots 21–30 have six. Do not remove definitions, add arbitrary IDs, change categories, or reduce the 200 definitions in a level.
+Keep IDs, levels, quest numbers, versions, and categories consistent. Quests 1–10 are MINING, 11–20 SHOVEL, and 21–30 TREE. Quests 1–20 have seven variants each; quests 21–30 have six. Do not remove definitions, add arbitrary IDs, change categories, or reduce the 200 definitions in a level.
 
 ## YAML format
 
@@ -130,7 +130,7 @@ quests:
       max: 75
 ```
 
-The count is **trees**, not logs. Root, leaves, provenance, one-player completion, and scan bounds still apply. See [whole-tree rules](../gameplay/work-rules.md#whole_tree-objectives).
+The count is **trees**, not logs. Root, leaves, provenance, one-player completion, and scan bounds still apply. See [whole-tree rules](../gameplay/work-rules.md#how-whole-tree-quests-work).
 
 ## Editing JSON directly
 

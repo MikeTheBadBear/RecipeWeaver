@@ -19,11 +19,11 @@ See [custom quest examples](../administration/custom-quests.md) to author each t
 
 Completing work makes a quest ready for turn-in. It does not automatically consume a delivery or award the reward. If a delivery exists, the player must carry the **full amount** when turning in.
 
-The plugin checks normal inventory storage by material type. Do not rely on armor or offhand slots for deliveries. Material matching is not a custom-name, lore, or metadata filter: custom items of the same material can count toward a delivery and be consumed. Keep valuable matching custom items out of storage before turning in.
+The plugin checks normal inventory storage by material type. Do not rely on armor or offhand for deliveries. Material matching is not a custom-name, lore, or metadata filter: custom items of the same material can count toward a delivery and be consumed. Keep valuable matching custom items out of storage before turning in.
 
 The full delivery is checked before any removal. Partial deliveries are refused. Items already owned can satisfy a delivery, but do not satisfy unfinished block-breaking or tree work.
 
-For ITEM rewards, free enough storage capacity **before** turn-in, even when consuming the delivery might later free a slot.
+For ITEM rewards, free enough storage capacity **before** turn-in, even when consuming the delivery might later free inventory space.
 
 ## Money setup
 
@@ -45,7 +45,7 @@ Tier mapping and fixed per-variant pricing are explained in [configuration](../r
 
 ## Level bonuses
 
-After all 30 slots of a level are completed, the plugin records a separate earned MONEY bonus:
+After all 30 quests in a level are completed, the plugin records a separate earned MONEY bonus:
 
 ```
 bonus = base + per-level × completed level

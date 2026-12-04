@@ -1,97 +1,173 @@
 ---
-description: Answers to common player and administrator questions.
+description: >-
+  Clear answers about quest order, progress, rewards, trees, and server
+  settings.
 ---
 
 # Frequently asked questions
 
 ## Do I have to complete 15,000 quests?
 
-No. A full personal campaign has **75 × 30 = 2,250 slots**. The 15,000 authored variants supply alternatives for those slots. Generated overflow jobs are additional alternatives.
+No. You complete **30 quests per level across 75 levels** — **2,250 quests in total**.
 
-## Do I need an NPC or a special location?
+The 15,000 figure is the number of different quest versions included with the plugin. They provide variety when players receive their quests. You do not have to complete every version.
 
-No. Use `/mq` to open your book and work on qualifying blocks and trees in the world. Other server plugins may restrict where you can break blocks.
+## How do I open my quest book?
 
-## Can I choose any slot?
+Run **`/mq`** or **`/mq quests`** in game. The book opens on your screen. You do not need to craft a book, find an NPC, or visit a special location.
 
-Only the next unfinished slot. Later jobs are locked. You can have one active quest.
+## Can I choose any quest?
 
-## Do assignments survive a restart?
+You must complete each level's quests **in order**, from Quest 1 to Quest 30. You can have **one active quest at a time**.
 
-Yes, they are saved in SQLite. Abandonment and inactivity can reset unfinished work. Restarting does not reroll prices. Interrupted payouts can become UNCERTAIN for administrator investigation.
+For example, finish Quest 1 before accepting Quest 2. If a quest is locked, finish the earlier quest named in its message.
 
-## Can I reroll a reward by abandoning?
+## How do I accept the next quest?
 
-No. The saved quote stays fixed. A changed job offer has its own saved quote, which the player reviews before confirming.
+Open its page and click **Accept**, or enter `/mq accept <quest-number>`.
 
-## Why was I offered a different job?
+For example, `/mq accept 1` accepts Quest 1. The number is the quest's number in your current level, from 1 to 30.
 
-Your assigned authored variant may already be active for another player. Review the offered work, delivery, and reward, then confirm within 120 seconds. If all authored variants for that slot are reserved, the plugin can generate an overflow offer.
+## Is my progress saved when I leave or the server restarts?
 
-## Do placed blocks, generators, or planted trees count?
+Yes. Your quests, completed work, and reward amounts are saved.
 
-Tracked placed, grown, generated/transformed, and piston-moved blocks are protected against farming. World editors that bypass normal events need separate integration consideration.
+An unfinished active quest can be reset after the server's inactivity limit — **7 days without progress by default**. Abandoning a quest also resets its unfinished work. Restarting does not give you a new reward amount.
 
-## Why did my tree not count?
+If the server stopped during a reward payment, an administrator may need to check whether that reward was delivered.
 
-Whole-tree work needs a complete supported tree with roots, matching nonpersistent leaves, at least four logs, safe provenance, and a complete bounded scan. One player must finish all recorded logs. See [work rules](../gameplay/work-rules.md).
+## Why am I being offered a different job?
 
-## Can items from storage satisfy delivery?
+Another player may already be doing the version of the quest you were assigned. The plugin offers you another version for the same quest number.
 
-Yes, when they match the requested material and full quantity. They do not replace the required work. Delivery checks normal inventory storage by material, so matching custom items can also be consumed.
+Check the new requirements and reward, then click **Confirm**. You have **120 seconds**. If the offer expires, use `/mq accept <quest-number>` again.
 
-## Does completing work pay automatically?
+When all the usual versions are in use, the plugin can create an extra job. You review and confirm that job in the same way.
 
-No. Use Turn in or `/mq turnin` after completing work and carrying the full delivery. Completing the final slot can also earn a separate money bonus.
+## Will abandoning a quest give me a better reward?
 
-## Is Vault required to load the plugin?
+No. **`/mq abandon` resets unfinished work, but keeps the saved reward amount.**
 
-No. MONEY rewards and level bonuses require Vault plus an economy provider. ITEM and COMMAND quest rewards do not need a Vault deposit.
+It also makes the reserved job version available to another player. A quest whose reward needs an administrator's review cannot be abandoned.
 
-## Why does a level-complete message not prove I received the bonus?
+## Why are the blocks I break not counting?
 
-The bonus is earned and stored separately. Missing economy can leave it NEW and pending. An uncertain attempted payment requires reconciliation. Inspect the ledger and bonus state.
+Start by running **`/mq active`**. Check that you accepted the quest, are in Survival, are using the right tool, and are breaking the exact block it asks for.
 
-## Can players fix an uncertain reward themselves?
+Use a pickaxe for mining, a shovel for digging, and an axe for tree work. Placed blocks, planted trees, generator output, and piston-moved blocks do not provide repeatable quest progress.
 
-No. An administrator must verify what happened and use [reconciliation](../administration/payment-recovery.md). Repeated turn-ins or restarts cannot safely resolve ambiguity.
+A break blocked by the server's protection rules does not count. See [work rules](../gameplay/work-rules.md) for examples and a step-by-step checklist.
 
-## Do reloads update everyone's existing jobs?
+## Why did my whole tree not count?
 
-No. Existing assignments retain their saved definitions, work, and quotes. A player's unaccepted current-level slots may already exist in storage. New assignments and future levels use the updated catalog.
+You need to start with an untouched tree of the requested species and **cut every recorded log yourself**, using an axe. This includes logs in branches and higher in the tree.
 
-## Can I change every quest in one YAML file?
+A planted, partly cut, incomplete, or oversized tree can be rejected. A tree must also have roots, matching leaves, at least four connected logs, and fit within the server's checking limits.
 
-Yes. `quests.yml` accepts partial overrides for any of the 15,000 existing stable IDs. It does not create arbitrary additional IDs or change category/identity. See [editing quests](../administration/custom-quests.md).
+Read [how whole-tree quests work](../gameplay/work-rules.md#how-whole-tree-quests-work) before trying another tree.
 
-## Can I make a fixed money reward?
+## Do I have to break the leaves too?
 
-Yes. Set equal endpoints in the appropriate config range or per-variant money override, within the difficulty cap. Tier mapping still matters for authored definition edits; a per-variant fixed override sets an exact new quote.
+No. For a whole-tree quest, you must finish the tree's **recorded logs**. The plugin uses leaves to help recognize a complete tree, but breaking every leaf is not part of the required work.
 
-## Can I add netherite ore, deepslate ores, or other blocks?
+## Can another player help me cut a whole tree?
 
-Only the objective materials listed in the [supported catalog](materials.md) are accepted. JSON or YAML alone cannot extend the hardcoded objective-material sets.
+A whole-tree quest requires **one player to break all of its recorded logs**. Sharing that log breaking with another player prevents the tree from counting as your completed whole tree.
 
-## Is there a player-use permission?
+## I already have the items. Why is my quest unfinished?
 
-No explicit plugin player-use node is declared. The sole admin node is `miningquest.admin`, defaulting to operators.
+**Doing the work and bringing the items are separate requirements.**
 
-## Is level 76 a bug?
+If a quest asks you to mine 12 stone blocks and bring 8 cobblestone, owning the cobblestone only satisfies the delivery. You still need to mine the 12 stone blocks while that quest is active.
 
-No. It is the finished state after level 75. Administrators can also explicitly set it, so inspect correction history if it was unexpected.
+Items you already own can be used for a delivery. Keep the full amount in your normal inventory storage when turning in. Matching custom items can also be consumed, so put valuable items of the same material somewhere safe first.
 
-## Can I reset a player with setlevel?
+## My quest says “Ready to turn in.” What do I do?
 
-`setlevel` is a correction, not a complete reset. It can reset safe active work and move the current level, while saved assignments and historical completions remain. It does not reverse external rewards. Back up and inspect before using it.
+Bring any requested items and run **`/mq turnin`**, or click **Turn in** in the book.
 
-## Can I delete the safety marker or database to fix startup?
+“Ready” means the required mining, digging, or tree cutting is finished. You may still need the delivery items. Item rewards need room in your inventory, and money rewards need the server's economy to be available.
 
-Do not do that as a shortcut. The database contains both progress and provenance, and an unresolved marker indicates consistency needs investigation. Follow [backups and recovery](../administration/backups-upgrades.md).
+## Do I get paid as soon as I finish the work?
 
-## Does keeping an old JAR make downgrade safe?
+Use **`/mq turnin`** to submit the quest after finishing its work and collecting any delivery.
 
-No. Version 2.13 uses schema 5. Binary rollback alone does not provide a safe database downgrade or matched world recovery.
+Completing all 30 quests in a level also earns a separate level bonus. That bonus is handled separately from the last quest's own reward.
 
-## Can I translate all text through language.yml?
+## Does the server need Vault?
 
-Only its supported message keys. Quest text belongs in quest definitions; many command and book labels are hardcoded. See [language customization](../administration/language.md).
+**Money rewards and level bonuses need Vault plus an economy plugin.** Vault by itself does not provide player balances.
+
+The Mining Quest can load without them. Money turn-ins then wait, and level bonuses can remain pending. Item and command quest rewards do not need a Vault money deposit.
+
+## I finished the level. Why have I not received the bonus?
+
+The bonus can be earned before its payment succeeds. If the economy is unavailable, it stays pending. Joining or opening the quest book can attempt a pending bonus when the economy is working.
+
+If a payment was attempted but its result could not be confirmed, an administrator must check it before another attempt is allowed. See [rewards and economy](../gameplay/rewards.md).
+
+## What does “Admin review” or “Admin reconciliation” mean?
+
+The plugin could not confirm whether a reward was delivered. Ask an administrator to inspect the quest and check the actual money, items, or command effect.
+
+The administrator must establish what happened before allowing another payment. Repeated turn-ins, abandoning, or restarting will not resolve it. The administrator procedure is on [payment recovery](../administration/payment-recovery.md).
+
+## Do quest edits or price changes update everyone's current quests?
+
+Existing saved quests keep their requirements, progress, and reward amounts. A player's full set of 30 current-level quests may already be saved, including ones they have not accepted yet.
+
+New quests created after the change, including future levels, use the updated settings.
+
+## Can a server owner edit every quest?
+
+Yes. **`quests.yml`** can change selected details for any of the 15,000 existing quest IDs. The 75 level JSON files are also editable.
+
+You can change wording, work, deliveries, and rewards while keeping each quest's identity and category intact. Start with the copyable examples on [editing quests](../administration/custom-quests.md).
+
+## Can a server owner set an exact money reward?
+
+Yes. Set the minimum and maximum to the same amount, within the quest's difficulty limits.
+
+For an exact price on one MONEY quest version, use its ID under `reward.quest-overrides` in `config.yml`. The change applies to newly created quests; saved rewards stay the same. See [configuration](configuration.md).
+
+## Can I use blocks that are not on the supported list?
+
+Quest work accepts only the blocks on the [supported materials list](materials.md). Adding a new block name to YAML or JSON does not extend that list.
+
+Delivery items and item rewards have their own rules and can use other valid items.
+
+## Do players need a special permission to use the plugin?
+
+The plugin does not require a separate permission for its ordinary player commands.
+
+**`miningquest.admin`** gives access to all administrator commands and defaults to server operators. See [permissions](permissions.md).
+
+## Why does an administrator see level 76?
+
+Level **76 means the campaign is finished** after level 75.
+
+Administrators can also set a player's level manually. If a player reached 76 unexpectedly, inspect their saved state and correction history.
+
+## Does setlevel completely reset a player?
+
+No. It changes the current level and can reset safe unfinished active work, but it does not erase all saved quests or past completions. It also does not undo money, items, or command rewards already delivered.
+
+Use it only for a reviewed correction. See [administrator commands](../administration/admin-commands.md).
+
+## Can I delete the database or safety file to fix a problem?
+
+Do not use that as a shortcut. The database stores both player progress and the history used to reject placed or altered blocks.
+
+A leftover safety file can mean that the world and saved block history need checking. Follow [backups and recovery](../administration/backups-upgrades.md) before changing either.
+
+## Can I switch back to an older plugin JAR?
+
+An older JAR may not understand the current database. Version 2.13 uses database schema 5, so replacing the JAR alone does not make a downgrade safe.
+
+Keep matched world and plugin-data backups and follow [backups and upgrades](../administration/backups-upgrades.md).
+
+## Can I translate every message through language.yml?
+
+Only the keys listed on [language customization](../administration/language.md) are configurable there. Quest titles and dialogue belong in quest definitions.
+
+Some book labels and command messages are fixed in version 2.13.

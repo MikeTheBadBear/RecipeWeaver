@@ -1,50 +1,90 @@
 ---
-description: Read your personal book and follow the 75-level campaign.
+description: Open the book, accept quests in order, and understand your progress.
 icon: compass
 ---
 
 # Quest book and progression
 
-## Reading the book
+Open your quest book with **`/mq`** or **`/mq quests`**. It shows your current level, the quests you need to finish, and the reward for each one.
 
-During the campaign, the book has **31 pages**: one overview and one page for each of the current level's 30 slots. The overview shows your level, completed slots, a 30-segment completion bar, and the next available quest. Green segments mark completed slots; red segments mark the rest.
+You can reopen the book whenever you need it. You do not need to craft, find, or carry a book item.
 
-Each job page shows its slot, title, difficulty, category, current state, request, work progress, reward, and stable variant ID. A separate delivery line appears when needed. The next available job has an Accept control; a work-ready active job can show Turn in.
+## What the book shows
 
-The book is opened by the command. You do not need to obtain or carry a special quest-book item.
+Each level has **30 quests**. The book has a summary page followed by one page for each quest.
 
-| State shown                                   | Meaning                                                   |
-| --------------------------------------------- | --------------------------------------------------------- |
-| Available                                     | This is the next unfinished slot and can be accepted      |
-| Locked: Quest … / Locked: finish Quest …      | Finish the earlier slot first                             |
-| Active                                        | Accepted, with work remaining                             |
-| Ready to turn in / Ready for delivery/turn-in | Work is complete; a delivery may still be needed          |
-| Reward processing                             | A payout attempt is in progress                           |
-| Admin review / Admin reconciliation           | The reward outcome is uncertain; contact an administrator |
-| Completed                                     | This slot is finished                                     |
+On the summary page, you can see:
 
-A Turn in button does not bypass inventory, economy, order, or payment checks. Reopen the book or run `/mq active` to refresh the displayed details after making progress.
+* **Your level** — for example, Level 1 of 75.
+* **Your completed quests** — 8/30 means you have finished eight quests in this level.
+* **The progress bar** — each green mark is a completed quest; red marks are quests you still need to finish.
+* **Your next quest** — the next numbered quest you can accept.
 
-## Campaign order
+Turn to a quest's page to see what to do, how much work remains, whether you must bring any items, and what you will receive.
 
-Each level contains slots **1–10 mining**, **11–20 shovel**, and **21–30 tree**. Slots must be completed in order. Only one can be active. Trying to accept Quest 8 while Quest 3 is next fails.
+The quest ID near the bottom, such as `L01-S01-V01`, helps an administrator identify that particular version of the quest if you report a problem.
 
-Completing all 30 slots advances the player and earns that level's separate money bonus. After level 75, the saved level becomes **76**, the finished-campaign state. The book then shows a completion page for all 75 levels and 2,250 slots.
+## Accepting and finishing a quest
 
-Older out-of-order active work can be paused during startup until earlier slots are finished. That correction preserves recorded work rather than letting the player skip the sequence.
+You must finish the quests **in order**, starting with Quest 1. You can work on **one accepted quest at a time**.
 
-## Personal jobs and shared reservations
+1. Open the page for your next quest.
+2. Click **Accept**, or enter its command. For Quest 1, use `/mq accept 1`.
+3. Complete the mining, digging, or tree cutting described on that page.
+4. If the quest asks you to bring items, carry the full amount in your inventory.
+5. Click **Turn in** or run `/mq turnin`.
+6. Once the quest is completed, accept the next one.
 
-The plugin creates and saves a player's personal set of 30 assignments for a level, often when the book is first opened. Each assignment has its own instance UUID and saved definition. A variant ID such as `L01-S01-V01` identifies authored content; an instance UUID identifies a particular player's saved job.
+For example, suppose your quest asks you to **mine 12 stone blocks and bring 8 cobblestone**. You need to break the 12 stone blocks while the quest is active, then have at least 8 cobblestone in your inventory when you turn it in. Owning the cobblestone alone does not finish the mining.
 
-Only one active player reserves a given authored variant at a time. If it is busy, the plugin offers a replacement for review. If all authored variants for that slot are reserved, it can offer a generated **overflow job**. Overflow jobs are additional generated work and are not counted in the 15,000 authored variants.
+After Quest 1 is completed, `/mq accept 2` starts the next quest. You cannot skip to Quest 8 while an earlier quest is unfinished.
 
-Changed offers need confirmation, and availability can change while the player reviews one. Follow the latest response and request a new offer if necessary. The offer carries its own saved reward quote.
+Use **`/mq active`** at any time to check your current work, required items, and reward. Reopen the book to see its updated pages.
 
-## Abandonment and inactivity
+## What the quest messages mean
 
-Abandoning clears unfinished progress and releases the reservation. The assignment and saved quote remain. Restarting the server does not reroll a reward.
+* **Available:** this is the next quest you can accept.
+* **Locked: Quest …:** finish the named earlier quest first.
+* **Active:** you accepted this quest and still have work to do.
+* **Ready to turn in:** the mining, digging, or tree cutting is finished. Bring any requested items, then turn the quest in.
+* **Reward processing:** the plugin is handling your reward. Wait for its result.
+* **Admin review / Admin reconciliation:** the plugin could not confirm whether a reward was delivered. Ask an administrator to check it.
+* **Completed:** the quest is finished. Move on to the next one.
 
-An unfinished active job with no recorded progress for the configured inactivity period can also be reset and released. The default is **7 days**. This is based on progress, not just logging in, and runs periodically rather than exactly at the expiry second. Payment-locked jobs are protected from ordinary expiry.
+The Turn in button can appear when the work is finished even if you have not collected the requested delivery yet. If turn-in is refused, check `/mq active` and read the message in chat. Money rewards need the server's economy to be available; item rewards need room in your inventory.
 
-See [configuration](../reference/configuration.md), [rewards](../gameplay/rewards.md), and [payment recovery](../administration/payment-recovery.md).
+## Moving to the next level
+
+Every level follows the same order:
+
+* **Quests 1–10:** mining.
+* **Quests 11–20:** digging with a shovel.
+* **Quests 21–30:** tree cutting.
+
+Finish all 30 quests to advance to the next level and earn that level's separate money bonus. A bonus can remain pending if the server's economy is unavailable.
+
+There are **75 levels**, so finishing the full campaign means completing **2,250 quests**. After level 75, the book shows that you have completed the campaign. Administrators see level **76** in saved data to represent this finished state.
+
+See [rewards and level bonuses](../gameplay/rewards.md) for payment details.
+
+## Why you might be offered a different job
+
+Each numbered quest has several possible versions. Another player may already be working on the version you were assigned. If that happens, the plugin can offer you a different job for the same quest number.
+
+Read the new job's requirements and reward, then click **Confirm** if you want to accept it. You can also use the exact `/mq confirm <token>` command supplied with the offer.
+
+You have **120 seconds** to confirm. If the offer expires, run `/mq accept <quest number>` again to request another. For example, use `/mq accept 1` if you are trying to start Quest 1.
+
+If all the usual versions are in use, the plugin can generate an extra job. This is called an overflow job; you review and confirm it in the same way.
+
+## Abandoning a quest or leaving it unfinished
+
+Run **`/mq abandon`** to stop an unfinished active quest. Its work progress is reset, and its reserved version becomes available to another player. The saved reward amount stays the same.
+
+By default, an unfinished active quest can also be reset after **7 days without progress**. Logging in alone does not count as progress. The server owner can change this time limit.
+
+A quest waiting for an administrator to check its reward cannot be abandoned or cleared through normal inactivity expiry.
+
+If older saved work was accepted out of order, it may be paused until you finish the earlier quests. The recorded work is kept.
+
+Continue with [work rules and whole trees](../gameplay/work-rules.md), or look up the full [player command list](../gameplay/player-commands.md).

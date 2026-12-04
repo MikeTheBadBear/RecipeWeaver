@@ -7,11 +7,13 @@ icon: hand-wave
 
 **User and administrator guide for version 2.13 — TM Game Studio**
 
-The Mining Quest turns mining, digging, and tree cutting into a persistent personal campaign. Players open a quest book, accept the next job, complete its work, bring any requested delivery, and turn it in for a reward. No NPC, premade location, or command setup is needed to begin.
+The Mining Quest gives players a campaign of mining, digging, and tree-cutting quests. Players open a quest book, accept the next job, complete its work, bring any requested delivery, and turn it in for a reward. No NPC, premade location, or command setup is needed to begin.
 
-The campaign has **75 levels with 30 sequential quest slots per level**: 10 mining, 10 shovel, and 10 tree jobs. A full playthrough completes 2,250 slots. The shipped catalog contains **15,000 authored variants**, with 200 possible variants per level; those are alternatives used to create personal assignments, not 15,000 jobs each player must finish.
+There are **75 levels**, each with **30 quests**: 10 mining, 10 digging, and 10 tree-cutting quests. Finish them in order to complete the campaign — **2,250 quests in total**.
 
-Only one quest can be active at a time. Progress, assignments, reserved variants, and saved reward quotes persist in SQLite. Money rewards and level bonuses need Vault and an economy provider. Item and console-command rewards are also supported.
+The plugin includes **15,000 different quest versions** to provide variety. Players receive a selection of those jobs; they do not have to complete every version.
+
+You can have **one active quest at a time**. Your quests, progress, and reward amounts are saved between sessions. Money rewards and level bonuses need Vault and an economy provider. Item and console-command rewards are also supported.
 
 ## Find your starting point
 

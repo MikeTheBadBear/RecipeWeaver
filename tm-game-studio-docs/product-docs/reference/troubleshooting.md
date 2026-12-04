@@ -6,7 +6,7 @@ description: >-
 
 # Performance and troubleshooting
 
-Start with the exact player command, quest ID/slot, plugin version, server version, timestamp, and first relevant server error. Preserve logs and saved state before a correction.
+Start with the exact player command, quest ID and number, plugin version, server version, timestamp, and first relevant server error. Preserve logs and saved state before a correction.
 
 ## Common problems
 
@@ -15,14 +15,14 @@ Start with the exact player command, quest ID/slot, plugin version, server versi
 | `/mq` is unknown                                 | Confirm the JAR is in the correct server's plugins folder, inspect startup errors, and confirm the plugin enabled.                                                                              |
 | Console says “Player command”                    | Player commands need an in-game player. Use `mq admin help` for console administration.                                                                                                         |
 | Admin command denied                             | Check `miningquest.admin`, including permission-plugin overrides.                                                                                                                               |
-| A later quest is locked                          | Complete the next unfinished slot. Only one job may be active.                                                                                                                                  |
+| A later quest is locked                          | Complete the next unfinished quest. Only one job may be active.                                                                                                                                 |
 | Work stays unchanged                             | Compare exact objective material, category, tool, Survival mode, event cancellation, and provenance. See [work rules](../gameplay/work-rules.md).                                               |
 | Ore drops are collected but work does not count  | Collecting items is not block work; use the exact supported block material. Deepslate ore variants are not automatically aliases.                                                               |
 | A whole tree gives no credit                     | Use a fresh supported natural tree; check all logs, one-player work, roots, matching nonpersistent leaves, previous damage, loaded chunks, and scan bounds.                                     |
-| Offer expired                                    | Request another with `/mq accept <slot>`; use the current token within 120 seconds.                                                                                                             |
+| Offer expired                                    | Request another with `/mq accept <quest-number>`; use the current token within 120 seconds.                                                                                                     |
 | Quest says ready but refuses turn-in             | Work-ready is not delivery-ready. Carry the full requested material in storage and check reward state, economy, or item capacity.                                                               |
 | Money quest has no economy                       | Check both Vault and its registered economy provider. A pre-attempt missing-economy hold takes no delivery.                                                                                     |
-| Item reward needs room                           | Free storage space before retrying; do not rely on the delivery freeing a slot.                                                                                                                 |
+| Item reward needs room                           | Free storage space before retrying; do not rely on the delivery freeing inventory space.                                                                                                        |
 | Reward or bonus needs admin review               | Inspect and follow [payment recovery](../administration/payment-recovery.md). Do not automatically retry an uncertain effect.                                                                   |
 | Content edit does not change a player's book     | The player may already have saved assignments. New assignments use new definitions; existing snapshots stay intact.                                                                             |
 | Price does not match a full-tier random range    | Authored min/max are mapped into the configured tier. Check any per-variant override and the saved assignment quote.                                                                            |
@@ -31,7 +31,7 @@ Start with the exact player command, quest ID/slot, plugin version, server versi
 | A known-looking username is rejected             | It must be server-known and unambiguous. Use `mq admin uuid` or the full UUID.                                                                                                                  |
 | Current level appears new or progress is missing | Check the actual server and configured database filename. Changing the filename selects a different file and does not migrate data. Preserve all files before investigating.                    |
 | Plugin refuses enable after a crash              | Read the marker and matched-restoration procedure in [backups](../administration/backups-upgrades.md#tracking-safety-marker).                                                                   |
-| An admin correction reports no safe change       | Check argument bounds, target, active slot, objective count, and payout state. Do not assume a failed mutation was saved.                                                                       |
+| An admin correction reports no safe change       | Check argument bounds, target, active quest, objective count, and payout state. Do not assume a failed mutation was saved.                                                                      |
 
 ## Database statistics
 
@@ -67,7 +67,7 @@ Tree scans are bounded and cached. Raising log or distance limits can increase s
 
 ## Information to include in a support report
 
-Provide plugin/server/Java versions, the relevant sanitized log excerpt, command, quest ID and slot, objective details, game mode/tool, payout state, and reproducible steps. Say whether world-edit, tree-felling, protection, economy, or custom-item plugins participate.
+Provide plugin/server/Java versions, the relevant sanitized log excerpt, command, quest ID and number, objective details, game mode/tool, payout state, and reproducible steps. Say whether world-edit, tree-felling, protection, economy, or custom-item plugins participate.
 
 Never include tokens, passwords, full private database dumps, or unnecessary player data in a public report.
 

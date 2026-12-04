@@ -20,6 +20,5 @@ site:
           key: space-2
           title: The Mining Quest Doc
           path: theminingquest
-          draft: true
           content:
             directory: ./tm-game-studio-docs/product-docs

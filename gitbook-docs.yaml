@@ -18,7 +18,7 @@ site:
             directory: ./0/list
         - type: space
           key: space-2
-          title: Product Docs
-          path: product-docs-1
+          title: The Mining Quest
+          path: tmq
           content:
             directory: ./tm-game-studio-docs/product-docs-1

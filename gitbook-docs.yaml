@@ -25,7 +25,6 @@ site:
         - type: space
           key: space-3
           title: MobLootEditor
-          path: product-docs
-          draft: true
+          path: mle
           content:
             directory: ./0/product-docs

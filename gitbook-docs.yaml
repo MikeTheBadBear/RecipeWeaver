@@ -11,8 +11,8 @@ site:
       children:
         - type: space
           key: space-1
-          title: RecipeWeaver Doc
-          path: recipeweaver
+          title: TM Game Studio Homepage
+          path: tm-game-studio-homepage
           default: true
           content:
             directory: ./tm-game-studio-docs/product-docs-1

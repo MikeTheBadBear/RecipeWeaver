@@ -22,3 +22,10 @@ site:
           path: tmq
           content:
             directory: ./tm-game-studio-docs/product-docs-1
+        - type: space
+          key: space-3
+          title: MobLootEditor
+          path: product-docs
+          draft: true
+          content:
+            directory: ./0/product-docs

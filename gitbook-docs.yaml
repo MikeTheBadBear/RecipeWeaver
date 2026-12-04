@@ -12,7 +12,7 @@ site:
         - type: space
           key: space-1
           title: RecipeWeaver Doc
-          path: product-docs-1
+          path: recipeweaver
           default: true
           content:
             directory: ./tm-game-studio-docs/product-docs-1

@@ -1,6 +1,6 @@
 $schema: https://api.gitbook.com/gitbook-docs.yaml
 site:
-  title: TM Game Studio Docs
+  title: TM Game Studio
   structure:
     - type: section
       key: section-1

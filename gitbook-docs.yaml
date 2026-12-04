@@ -21,4 +21,4 @@ site:
           title: Product Docs
           path: product-docs-1
           content:
-            directory: ./0/product-docs-1
+            directory: ./tm-game-studio-docs/product-docs-1

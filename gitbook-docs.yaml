@@ -16,3 +16,10 @@ site:
           default: true
           content:
             directory: ./tm-game-studio-docs/product-docs-1
+        - type: space
+          key: space-2
+          title: The Mine Quest Doc
+          path: product-docs
+          draft: true
+          content:
+            directory: ./tm-game-studio-docs/product-docs

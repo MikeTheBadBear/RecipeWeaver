@@ -1,11 +1,11 @@
 ---
-description: The Mining Quest 2.13 user and administrator guide by TM Game Studio.
+description: The Mining Quest 2.13 user and administrator guide.
 icon: hand-wave
 ---
 
 # The Mining Quest
 
-**User and administrator guide for version 2.13 — TM Game Studio**
+**User and administrator guide for version 2.13+**
 
 The Mining Quest gives players a campaign of mining, digging, and tree-cutting quests. Players open a quest book, accept the next job, complete its work, bring any requested delivery, and turn it in for a reward. No NPC, premade location, or command setup is needed to begin.
 

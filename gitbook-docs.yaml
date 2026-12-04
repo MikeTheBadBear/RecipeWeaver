@@ -15,7 +15,7 @@ site:
           path: list
           default: true
           content:
-            directory: ./tm-game-studio-docs/product-docs-1
+            directory: ./0/list
         - type: space
           key: space-2
           title: Product Docs
